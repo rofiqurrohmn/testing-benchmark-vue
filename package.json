@@ -1,0 +1,31 @@
+{
+  "name": "vue-stack-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vue 3 Stack Benchmark: Vite + Tailwind + shadcn-vue vs Quasar Framework",
+  "scripts": {
+    "dev": "concurrently \"pnpm dev:a\" \"pnpm dev:b\"",
+    "dev:a": "pnpm --filter stack-a dev",
+    "dev:b": "pnpm --filter stack-b dev",
+    "build:a": "pnpm --filter stack-a build",
+    "build:b": "pnpm --filter stack-b build",
+    "benchmark:build": "bash scripts/benchmark-build.sh",
+    "benchmark:bundle": "bash scripts/benchmark-bundle.sh",
+    "benchmark:lighthouse": "bash scripts/benchmark-lighthouse.sh",
+    "benchmark:memory": "node scripts/benchmark-memory.js",
+    "benchmark:map": "node scripts/benchmark-map.js",
+    "benchmark:hmr": "bash scripts/benchmark-hmr.sh",
+    "benchmark:dx": "bash scripts/benchmark-dx.sh",
+    "benchmark:report": "npx tsx scripts/collect-results.ts",
+    "benchmark:serve": "bash scripts/serve-stacks.sh",
+    "benchmark:all": "pnpm benchmark:build && pnpm benchmark:bundle && pnpm benchmark:lighthouse && pnpm benchmark:memory && pnpm benchmark:map && pnpm benchmark:hmr && pnpm benchmark:dx && pnpm benchmark:report"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@10.24.0+sha512.01ff8ae71b4419903b65c60fb2dc9d34cf8bb6e06d03bde112ef38f7a34d6904c424ba66bea5cdcf12890230bf39f9580473140ed9c946fef328b6e5238a345a",
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.quasar/
+results/raw/
+*.log
+.DS_Store
+Thumbs.db
+.vite/
+*.local
+.sisyphus/
+prd.md
